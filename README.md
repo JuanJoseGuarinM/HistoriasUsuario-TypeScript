@@ -44,3 +44,33 @@ You don’t have to ever use `eject`. The curated feature set is suitable for sm
 You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
 
 To learn React, check out the [React documentation](https://reactjs.org/).
+
+## Preparación para GitHub
+
+Para dejar este proyecto listo para subir a tu cuenta de GitHub sigue estos pasos desde la raíz del proyecto:
+
+1. Inicializar el repositorio (si aún no está inicializado):
+
+```bash
+git init
+git add .
+git commit -m "chore: inicial commit"
+```
+
+2. Crear y cambiar a la rama solicitada:
+
+```bash
+git checkout -b historiaUsuario1
+```
+
+3. Crear el repositorio remoto en GitHub (usa la interfaz web) y después conectar el remoto y subir la rama:
+
+```bash
+git remote add origin https://github.com/tu-usuario/nombre-del-repo.git
+git push -u origin historiaUsuario1
+```
+
+Sustituye `tu-usuario` y `nombre-del-repo` por tu cuenta y nombre de repositorio en GitHub.
+
+Si prefieres usar SSH, usa la URL SSH que te proporciona GitHub en lugar de la HTTPS.
+
