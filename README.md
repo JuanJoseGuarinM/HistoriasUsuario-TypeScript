@@ -1,4 +1,45 @@
-# Getting Started with Create React App
+# HistoriasUsuario-TypeScript
+
+Instrucciones rápidas:
+
+- Instalar dependencias:
+
+```bash
+npm install
+```
+
+- Ejecutar en modo desarrollo:
+
+```bash
+npm start
+```
+
+Funcionalidades implementadas en la rama `historiadeusuario2`:
+
+- Login modular (`src/components/Login.tsx`) que usa `src/utils/auth.ts`.
+- Interfaz `User` en `src/interfaces/User.ts` y datos mock en `src/data/users.ts`.
+- `UserStore` con métodos CRUD y logs simulados en `src/utils/UserStore.ts`.
+- Decorador `WithDefaults` en `src/utils/decorators.ts` que enriquece usuarios creados.
+
+# Getting Started with Create React App (E-Commerce Lite)
+
+Este proyecto cumple con la implementación de varias Historias de Usuario usando React + TypeScript.
+
+## Novedades (Rama historiadeusuario2)
+
+**TASK 1: Implementación de Login Modular**
+- Validación de credenciales empleando usuarios mockeados (`admin`/`adminpassword` o `user1`/`user123`).
+- Redirección con `react-router-dom` al Dashboard tras login exitoso.
+
+**TASK 2: Clase con operaciones CRUD y Logs Simulados**
+- `UserStore` en `utils/UserStore.ts` soporta `list`, `findByName`, `create`, `update`, `remove`.
+- Imprime requests simulados por consola (GET, POST, PATCH, DELETE).
+
+**TASK 3: Decoradores**
+- El método `create` usa el decorador `@ExtendUser()`. Se inyectan automáticamente los datos `role: "user"` y la marca de tiempo `createdAt`.
+- Configuramos `experimentalDecorators` a `true` en el `tsconfig.json`.
+
+---
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 

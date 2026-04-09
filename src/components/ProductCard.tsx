@@ -1,33 +1,33 @@
 import React from 'react';
 import { Product } from '../interfaces/types';
+import Card from './ui/Card';
+import Badge from './ui/Badge';
+import Button from './ui/Button';
 
-// Tipamos estrictamente las props (CA_10)
 interface ProductCardProps {
   product: Product;
 }
 
+/**
+ * ProductCard ahora reutiliza `Card`, `Badge` y `Button`.
+ * Cumple CA_10..CA_13: incluye title, type, badges y footer con Button.
+ */
 const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   return (
-    <div style={{ 
-      border: '1px solid #ddd', 
-      borderRadius: '8px', 
-      padding: '16px', 
-      margin: '10px', 
-      width: '200px',
-      textAlign: 'center',
-      boxShadow: '0 2px 5px rgba(0,0,0,0.1)'
-    }}>
-      <img src={product.imageUrl} alt={product.name} style={{ width: '100%', borderRadius: '4px' }} />
-      <h3 style={{ fontSize: '1.1rem' }}>{product.name}</h3>
-      <p><strong>Precio:</strong> ${product.price}</p>
-      <span style={{ 
-        background: '#eee', 
-        padding: '2px 8px', 
-        borderRadius: '12px', 
-        fontSize: '0.8rem' 
-      }}>
-        {product.category}
-      </span>
+    <div style={{ margin: 10 }}>
+      <Card
+        title={product.name}
+        type={product.category === 'Green' ? 'green' : 'white'}
+        badges={<Badge label={product.category} status="neutral" />}
+        imageUrl={product.imageUrl}
+        footer={
+          <div style={{ display: 'flex', justifyContent: 'center' }}>
+            <Button text="Comprar" variant="primary" onClick={() => alert(`Comprar ${product.name}`)} />
+          </div>
+        }
+      >
+        <p style={{ margin: 0 }}><strong>Precio:</strong> ${product.price}</p>
+      </Card>
     </div>
   );
 };
